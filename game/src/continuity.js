@@ -26,7 +26,8 @@ export function evaluateSpotClick(state, layout, side, px, py, onSplice = null) 
   for (const s of state.slips) {
     if (state.foundMeta.has(s.id)) continue;
     const d = Math.hypot(px - s.cx, py - s.cy);
-    if (d <= Math.max(25, (s.radius || 20) + 12) && d < bestD) { best = s; bestD = d; }
+    const inBox = s.box && px >= s.box[0] - 12 && px <= s.box[2] + 12 && py >= s.box[1] - 12 && py <= s.box[3] + 12;
+    if ((d <= Math.max(25, (s.radius || 20) + 12) || inBox) && d < bestD) { best = s; bestD = d; }
   }
   if (best) {
     const order = state.foundIds.length + 1;
@@ -128,11 +129,14 @@ export function activateHintBracket(state, panelW = 592, panelH = 584) {
 }
 
 export function evaluateDepartmentVerdict(state, dept) {
-  if (state.verdictPicked) return false;
+  if (state.verdictPicked) return null;
   const counts = departmentCounts(state), topN = Math.max(...Object.values(counts).map((x) => x.total));
+  const winners = Object.keys(counts).filter((k) => counts[k].total === topN);
   state.verdictPicked = dept;
-  if (topN > 0 && counts[dept]?.total === topN) { state.score += 500; state.stamps.add('CHIEF AUDITOR'); return true; }
-  return false;
+  const ok = topN > 0 && counts[dept]?.total === topN;
+  if (ok) { state.score += 500; state.stamps.add('CHIEF AUDITOR'); }
+  state.verdictText = ok ? `✓ ${dept} CONFIRMED (+500 BONUS)` : `ACTUAL CULPRIT: ${winners.join(' / ')}`;
+  return ok;
 }
 
 export function departmentCounts(state) {
@@ -153,39 +157,31 @@ export function departmentOf(slip) {
 }
 
 export function advanceContinuityClock(state, dt) {
-  for (const m of state.foundMeta.values()) m.age += dt;
-  for (let i = state.particles.length - 1; i >= 0; i--) {
-    const p = state.particles[i]; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 155 * dt; p.life -= dt;
-    if (p.life <= 0) state.particles.splice(i, 1);
-  }
-  let dirty = false;
-  if (state.lastMiss && (state.lastMiss.timer -= dt) <= 0) state.lastMiss = null;
-  if (state.timeBite && (state.timeBite.timer -= dt) <= 0) state.timeBite = null;
-  if (state.flicker && (state.flicker.timer -= dt) <= 0) { state.flicker = null; dirty = true; }
-  if (state.missFlash > 0) state.missFlash = Math.max(0, state.missFlash - dt * 2.4);
-  if (state.statusBanner && (state.statusBanner.timer -= dt) <= 0) state.statusBanner = null;
-  if (state.activeHint && (state.activeHint.timer -= dt) <= 0) state.activeHint = null;
-  if (state.phase !== 'playing' || state.paused || state.mode === 'zen') return dirty;
-  if (state.coldGateLeft > 0) { state.coldGateLeft = Math.max(0, state.coldGateLeft - dt); return dirty || state.coldGateLeft === 0; }
-  state.timeLeft = Math.max(0, state.timeLeft - dt);
-  if (state.timeLeft <= 0) { state.phase = 'burned'; return true; }
-  return dirty;
+  for(const m of state.foundMeta.values())m.age+=dt;
+  for(let i=state.particles.length-1;i>=0;i--){const p=state.particles[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=155*dt;p.life-=dt;if(p.life<=0)state.particles.splice(i,1);}
+  let d=false;
+  if(state.lastMiss&&(state.lastMiss.timer-=dt)<=0)state.lastMiss=null;
+  if(state.timeBite&&(state.timeBite.timer-=dt)<=0)state.timeBite=null;
+  if(state.flicker&&(state.flicker.timer-=dt)<=0){state.flicker=null;d=true;}
+  if(state.missFlash>0)state.missFlash=Math.max(0,state.missFlash-dt*2.4);
+  if(state.statusBanner&&(state.statusBanner.timer-=dt)<=0)state.statusBanner=null;
+  if(state.activeHint&&(state.activeHint.timer-=dt)<=0)state.activeHint=null;
+  if(state.phase!=='playing'||state.paused||state.mode==='zen')return d;
+  if(state.coldGateLeft>0){state.coldGateLeft=Math.max(0,state.coldGateLeft-dt);return d||state.coldGateLeft===0;}
+  state.timeLeft=Math.max(0,state.timeLeft-dt);
+  if(state.timeLeft<=0){state.phase='burned';return true;}
+  return d;
 }
 
 export function checkEarnedStamps(state) {
-  if (state.misses === 0) state.stamps.add('CLEAN CUT');
-  if (state.heroFound > 0) state.stamps.add('COLD GATE');
-  if (state.wax === state.waxMax) state.stamps.add('SHARP PENCIL');
-  if (state.bestStreak >= 6) state.stamps.add('CONTINUITY PRO');
-  if (!state.syncCrosshair) state.stamps.add('PURIST EYE');
-  if (state.hintsUsed === 0) state.stamps.add('NO-HINT REEL');
-  if (state.timeLeft >= state.timeMax * 0.45) state.stamps.add('COOL LAMP');
-  if (state.setsCleared.length >= 3) state.stamps.add('REEL MASTER');
-  if (state.spliceActive) state.stamps.add('TAKE C SURVIVOR');
-  if (state.totalFoundRun >= 25) state.stamps.add('CHIEF CONTINUITY');
+  const s=state.stamps;
+  if(state.misses===0)s.add('CLEAN CUT');if(state.heroFound>0)s.add('COLD GATE');if(state.wax===state.waxMax)s.add('SHARP PENCIL');
+  if(state.bestStreak>=6)s.add('CONTINUITY PRO');if(!state.syncCrosshair)s.add('PURIST EYE');if(state.hintsUsed===0)s.add('NO-HINT REEL');
+  if(state.timeLeft>=state.timeMax*.45)s.add('COOL LAMP');if(state.setsCleared.length>=3)s.add('REEL MASTER');
+  if(state.spliceActive)s.add('TAKE C SURVIVOR');if(state.totalFoundRun>=25)s.add('CHIEF CONTINUITY');
 }
 
 export function computeSetGrade(state) {
-  const acc = state.slips.length / Math.max(1, state.slips.length + state.misses);
-  return acc >= 0.96 && state.hintsUsed === 0 ? 'S' : acc >= 0.85 ? 'A' : acc >= 0.7 ? 'B' : 'C';
+  const acc=state.slips.length/Math.max(1,state.slips.length+state.misses);
+  return acc>=.96&&state.hintsUsed===0?'S':acc>=.85?'A':acc>=.7?'B':'C';
 }

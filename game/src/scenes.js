@@ -111,7 +111,7 @@ function setVenetianCanal() {
     win('win-l1',44,132,42,56,E),win('win-l2',124,132,42,56,E),N('balc-l','balcony',{x:32,y:180,w:66,h:26,bars:7}),N('flw-l','flowerbox',{x:42,y:180,w:46,h:12,blooms:5}),
     win('win-r1',432,124,44,58,'#36587A'),win('win-r2',514,124,44,58,'#36587A',{open:false}),
     arc('arch-l',70,234,64,102,'#263C4D'),arc('arch-r',460,230,66,108,'#293D4C'),clk('clock-mid',296,194,17,10,10),
-    N('laundry','laundry',{x0:188,y0:112,x1:404,y1:110,items:[W,T,G,R,'#5A8C58']}),N('poles','mooringPoles',{poles:[[52,332,92],[134,344,86],[534,336,94]]}),
+    N('laundry','laundry',{x0:188,y0:112,x1:404,y1:110,items:[W,T,G,R,'#5A8C58']}),N('poles','mooringPoles',{poles:[[52,332,92],[134,344,86]]}),N('poles-r','mooringPoles',{poles:[[534,336,94]]}),
     N('gondola-refl','reflection',{x:292,y:492,w:86,h:28,color:R,stripeColor:'#23242A'}),N('gondola','gondola',{x:292,y:468,s:1.25}),
     lmp('lamp-l',168,318,66),brd('bird-b',248,254),cat('cat-r',432,334,{color:'#3E3A3C'}),
   ],[
@@ -133,10 +133,11 @@ function setVenetianCanal() {
 
 function setSeasideBoardwalk() {
   return mk('seaside-boardwalk',0,'Seaside Boardwalk','Timber pier & striped cabanas',196203,75,7,[
-    sky(256,112,64),cld([[274,68,1.05],[472,58,.85]]),wtr('sea',0,244,592,146,{ripples:26,sunGlintX:112}),
+    sky(256,112,64,{top:'#3B78A6',mid:'#8BBCD2',horizon:'#FDE2B2'}),cld([[274,68,1.05],[472,58,.85]]),wtr('sea',0,244,592,146,{ripples:26,sunGlintX:112}),
     sail('sail-1',164,278,.9,R,T),sail('sail-2',468,266,.72,'#2B5B78',G,{dir:-1,pennant:R}),
     gnd('boardwalk',382,'#D2AC7E','planks'),N('pier-rail','railing',{x:0,y:356,w:592,posts:16}),
     N('cabana-1','cabana',{x:34,y:294,w:74,h:92,colorA:R,flag:G}),N('cabana-2','cabana',{x:126,y:294,w:74,h:92,colorA:T,flag:R,doorOpen:false}),N('cabana-3','cabana',{x:218,y:294,w:74,h:92,colorA:G,flag:T}),
+    N('pier-lights','festoon',{x0:24,y0:286,x1:564,y1:282,count:8,sag:24}),
     bnt('bunting',68,278,492,272,{count:9,sag:28}),sgn('sign-pier',346,318,112,'PIER NO. 4','anchor'),prp('lifering',322,372,'lifering'),
     umb('umbrella',492,422,52,R,{tilt:-.06}),N('lounger-1','lounger',{x:472,y:496}),tbl('table-p',162,486,{r:36,stripe:T,moka:false,bottle:true}),
     N('chair-p','chair',{x:108,y:484,color:T}),N('chalk-p','chalkboard',{x:274,y:454,w:44,h:58,header:'ICES',accent:'#7ED4E8'}),
@@ -241,7 +242,7 @@ function setCanopyTreehouse() {
 
 function setMedinaRooftop() {
   return mk('medina-rooftop',2,'Medina Rooftop','Golden-hour Marrakech riad & tiled pool',196207,68,10,[
-    sky(206,484,62,{top:'#3B6F9C',mid:'#D69474',horizon:'#FCD59C',sunR:22,kasbah:true,kasbahY:132,minaretX:396}),
+    sky(206,484,60,{top:'#2C4A76',mid:'#C87E68',low:'#EFA97E',horizon:'#FDE0A6',sunR:25,kasbah:true,kasbahY:132,minaretX:396}),
     cld([[146,60,.9],[320,50,.78]],{top:'#FFF5E0',mid:'#F9DAB4',shade:'#C49A8E'}),
     gnd('courtyard',344,'#E4C396','tiles',{tileSize:28,tileAlt:T,castPoly:[[0,344],[592,344],[540,390],[0,390]]}),
     fac('wall-main',0,132,592,218,'#D9885D',{dadoColor:'#25627A',dadoH:46,zellige:true,corbels:true}),fac('wall-top',0,112,592,22,'#E69F74',{merlons:true}),

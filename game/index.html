@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>MATCHCUT — 1962 70mm Continuity Bench · 4 Reels, 12 Sets</title>
+<title>MATCHCUT — 1962 Technicolor Film Continuity Bench</title>
 <style>
 :root{--desk:#161412;--edge:#0E0C0A;--brass:#B89049;--gold:#F4C452;--red:#E63B2E;--ivory:#F5EFE3;--muted:#B6AA96;--line:rgba(245,239,227,.14);--serif:"Iowan Old Style","Palatino Linotype",Georgia,serif;--mono:"Cascadia Mono",Consolas,ui-monospace,monospace}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -11,20 +11,16 @@ html,body{width:100%;height:100%;overflow:hidden;background:radial-gradient(elli
 .bench{width:1280px;height:800px;padding:8px 20px;display:flex;flex-direction:column;justify-content:space-between;position:relative}
 .masthead{height:66px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:0 4px 5px}
 .brand{display:flex;flex-direction:column;gap:2px}.brand-row{display:flex;align-items:baseline;gap:12px}
-.brand h1{font-family:var(--serif);font-size:27px;font-weight:700;letter-spacing:.08em;line-height:1}
+.brand h1{font-family:var(--serif);font-size:28px;font-weight:700;letter-spacing:.08em;line-height:1}
 .brand-year{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--brass);text-transform:uppercase}.hook{font-size:12.5px;color:var(--muted)}
-.hud-right{display:flex;align-items:center;gap:18px}
-.hud-col{display:flex;flex-direction:column;align-items:flex-end;gap:2px;padding-left:18px;border-left:1px solid var(--line)}.hud-col:first-child{border-left:none;padding-left:0}
-.hud-kicker{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:#9E9382;text-transform:uppercase}
-.hud-set-title{font-family:var(--serif);font-size:15.5px;font-weight:700;color:#EFE6D6}
-.reel-pips{display:flex;gap:5px;margin-top:2px;font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.06em}
-.rpip{padding:1px 5px;border:1px solid rgba(184,144,73,.35);color:#8E826F;border-radius:2px}
-.rpip.done{background:rgba(184,144,73,.22);border-color:var(--brass);color:#F4D896}
-.rpip.cur{background:var(--red);border-color:#FF7B66;color:#FFF7E8}
+.hud-right{display:flex;align-items:center;gap:20px}
+.hud-col{display:flex;flex-direction:column;align-items:flex-end;gap:3px;padding-left:20px;border-left:1px solid var(--line)}.hud-col:first-child{border-left:none;padding-left:0}
+.hud-kicker{font-family:var(--mono);font-size:10px;letter-spacing:.11em;color:#A29684;text-transform:uppercase}
+.hud-set-title{font-family:var(--serif);font-size:17px;font-weight:700;color:#F2E9D8;letter-spacing:.01em}
 .wax-wrap{display:flex;flex-direction:column;align-items:flex-end;gap:4px}.wax-pencil{width:136px;height:20px;display:block}
 .wax-seg{fill:var(--red);transition:opacity .2s,fill .2s}.wax-seg[data-lit="0"]{fill:#352E29;opacity:.55}
-.counter-col{min-width:124px}
-.left-num{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:26px;font-weight:700;line-height:1;letter-spacing:.03em;color:var(--gold)}
+.counter-col{min-width:126px}
+.left-num{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:27px;font-weight:700;line-height:1;letter-spacing:.03em;color:var(--gold)}
 .left-num.urgent{color:#FF624D}.left-num.cold{color:#8AE0FF}
 .found-sub{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:11px;letter-spacing:.08em;color:#CFC5B4}
 .stage-wrap{width:1240px;height:634px;position:relative;display:flex;align-items:center;justify-content:center}
@@ -35,7 +31,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:radial-gradient(elli
 .tray-btn:hover{color:#FFF5DE}.tray-btn:focus-visible{outline:1px solid var(--gold);outline-offset:2px}
 .tray-btn.is-active{color:var(--gold);border-bottom-color:var(--gold)}.tray-btn.hint-btn{color:#F7CB5C}
 .tray-div{width:1px;height:15px;background:var(--line);flex-shrink:0}.tray-set{font-size:11px;color:#ECE3D2;letter-spacing:.06em}
-.overlay{position:absolute;inset:0;background:rgba(16,13,11,.78);display:none;align-items:center;justify-content:center;z-index:20}.overlay.is-open{display:flex}
+.overlay{position:absolute;inset:0;background:rgba(16,12,9,.56);display:none;align-items:center;justify-content:center;z-index:20}.overlay.is-open{display:flex}
 .slate-sheet{width:920px;padding:30px 38px;background:#F4ECDC;color:#231C17;border:2px solid #2C241E;box-shadow:0 28px 64px rgba(0,0,0,.7),inset 0 0 0 5px #F4ECDC,inset 0 0 0 6.5px var(--brass)}
 .slate-head{display:flex;align-items:flex-end;justify-content:space-between;border-bottom:1.5px solid #2A211B;padding-bottom:12px;margin-bottom:20px}
 .slate-head h2{font-family:var(--serif);font-size:30px;letter-spacing:.06em;line-height:1}.slate-sub{font-size:13.5px;color:#5B4E42;margin-top:5px}
@@ -48,28 +44,34 @@ html,body{width:100%;height:100%;overflow:hidden;background:radial-gradient(elli
 .mode-strip{display:flex;gap:9px}
 .mode-btn{background:transparent;border:1.5px solid #6E5C4B;color:#2B221B;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.06em;padding:8px 12px;cursor:pointer}
 .mode-btn.is-active{background:#231C17;border-color:#231C17;color:#F5E6C4}
-.cta-primary{background:#CE3B2C;color:#FFF8EC;border:2px solid #231C17;font-family:var(--mono);font-size:13.5px;font-weight:700;letter-spacing:.1em;padding:11px 26px;cursor:pointer;box-shadow:3px 3px 0 #231C17}
+.cta-primary{background:#CE3B2C;color:#FFF8EC;border:2px solid #231C17;font-family:var(--mono);font-size:14px;font-weight:700;letter-spacing:.1em;padding:11px 28px;cursor:pointer;box-shadow:3px 3px 0 #231C17}
 .cta-primary:hover{background:#DF4434}
-.cta-ghost{background:transparent;color:#2B221B;border:1.5px solid #4E4035;font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.08em;padding:10px 16px;cursor:pointer}
-.cert-sheet{width:790px;padding:32px 42px 28px;background:#F5EFE1;color:#231C17;border:2px solid #261E19;box-shadow:0 28px 64px rgba(0,0,0,.72),inset 0 0 0 6px #F5EFE1,inset 0 0 0 7.5px #B68C44;position:relative}
+.cta-ghost{background:transparent;color:#2B221B;border:1.5px solid #4E4035;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.08em;padding:10px 18px;cursor:pointer}
+.cert-sheet{width:812px;padding:28px 44px 26px;background:radial-gradient(ellipse at 24% 18%,#FBF6EA 0%,#F4ECDA 62%,#EBE0C7 100%);color:#231C17;border:2px solid #261E19;box-shadow:0 26px 64px rgba(0,0,0,.72),0 0 0 1px rgba(214,179,106,.34),inset 0 0 0 6px #F5EFE1,inset 0 0 0 7.5px #B68C44,inset 0 0 0 10px #F5EFE1,inset 0 0 0 11px rgba(182,140,68,.42);position:relative}
 .cert-sprocket{position:absolute;top:24px;bottom:24px;width:10px;display:flex;flex-direction:column;justify-content:space-between}
-.cert-sprocket.left{left:13px}.cert-sprocket.right{right:13px}.cert-sprocket i{display:block;width:8px;height:14px;border-radius:2px;background:#2A221C;opacity:.24}
-.rubber-stamp{position:absolute;top:22px;right:34px;border:3px solid #C93628;color:#C93628;padding:6px 14px;font-family:var(--mono);font-size:15px;font-weight:700;letter-spacing:.14em;transform:rotate(-5deg)}
-.cert-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:#7C6546}
-.cert-sheet h2{font-family:var(--serif);font-size:29px;margin:6px 0 16px;padding-right:190px}
-.cert-grid{display:grid;grid-template-columns:106px 1fr;gap:22px;align-items:center;border-top:1.5px solid #2A211B;border-bottom:1.5px solid #2A211B;padding:18px 0;margin-bottom:14px}
-.grade-seal{width:92px;height:92px;border-radius:50%;background:#231C17;color:#F5C95A;border:3px double #C89B46;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.grade-seal small{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:#D8C7A4}.grade-seal strong{font-family:var(--serif);font-size:40px;line-height:1}
-.cert-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 18px}
-.stat-cell span{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:#6E5D4E;text-transform:uppercase}
-.stat-cell strong{font-family:var(--mono);font-size:17px;color:#1E1713}
-.proof-strip{display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.05em;color:#544332;background:rgba(182,140,68,.14);border:1px solid rgba(142,109,54,.35);padding:7px 12px;margin-bottom:12px}
-.verdict-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px;font-family:var(--mono);font-size:10.5px;color:#4C3E30}
+.cert-sprocket.left{left:14px}.cert-sprocket.right{right:14px}.cert-sprocket i{display:block;width:8px;height:14px;border-radius:2px;background:#2A221C;opacity:.26}
+.rubber-stamp{position:absolute;top:22px;right:34px;border:3px double #C63326;outline:1.5px solid rgba(198,51,38,.45);outline-offset:3px;color:#C63326;background:rgba(251,245,232,.72);padding:6px 15px;font-family:var(--mono);font-size:16px;font-weight:700;letter-spacing:.14em;transform:rotate(-5deg)}
+.cert-kicker{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.15em;color:#7C623D}
+.cert-sheet h2{font-family:var(--serif);font-size:33px;margin:5px 0 14px;padding-right:215px;letter-spacing:.01em;color:#1D1611}
+.cert-grid{display:grid;grid-template-columns:116px 1fr;gap:24px;align-items:center;border-top:1.5px solid #2A211B;border-bottom:1.5px solid #2A211B;padding:16px 0;margin-bottom:13px}
+.grade-seal{width:102px;height:102px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#3A2F26 0%,#1E1712 72%);color:#F6CB5C;border:3px solid #D4A446;box-shadow:0 0 0 3px #F4ECDA,0 0 0 4.5px #B68C44,inset 0 0 0 4px rgba(246,203,92,.26);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.grade-seal small{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:#E2CFA5}.grade-seal strong{font-family:var(--serif);font-size:46px;line-height:1}
+.cert-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:11px 18px}
+.stat-cell span{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:#6E5A46;text-transform:uppercase}
+.stat-cell strong{font-family:var(--mono);font-size:19px;color:#1A1410;letter-spacing:-.01em}
+.proof-strip{display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.04em;color:#3E2F20;background:rgba(182,140,68,.16);border:1px solid rgba(142,109,54,.44);padding:7px 14px;margin-bottom:12px}
+.reel-track{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em}
+.rt-node{padding:4px 10px;border:1.5px solid #B69B6D;color:#6E5C47;background:rgba(255,250,240,.55)}
+.rt-node.done{background:#231C17;border-color:#231C17;color:#F6CE62}
+.rt-node.next{border-color:#C93828;color:#B43224;background:rgba(206,59,44,.08)}
+.rt-bar{flex:1;height:2px;background:rgba(142,109,54,.38)}.rt-bar.done{background:#B68C44}
+.verdict-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;font-family:var(--mono);font-size:10.5px;color:#4C3E30}
+.verdict-row.is-hidden{display:none}
 .verdict-btns{display:flex;gap:6px}
 .vbtn{background:transparent;border:1.5px solid #7C6546;color:#2B221B;font-family:var(--mono);font-size:10px;font-weight:700;padding:4px 8px;cursor:pointer}
 .vbtn.picked{background:#231C17;color:#F5D47A;border-color:#231C17}
-.stamp-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.stamp-pill{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em;padding:4px 9px;border:1.5px solid #8E6D36;color:#5C431B;background:rgba(232,184,72,.16)}
+.stamp-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:15px}
+.stamp-pill{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.09em;padding:5px 12px;border:1.5px solid #B89352;color:#231E1A;background:#EFE1BF}
 .cert-actions{display:flex;align-items:center;justify-content:space-between}
 </style>
 </head>
@@ -84,19 +86,20 @@ html,body{width:100%;height:100%;overflow:hidden;background:radial-gradient(elli
     <div class="hud-col">
       <span class="hud-kicker" id="hudSetLabel">REEL I · SET 01 OF 12</span>
       <span class="hud-set-title" id="hudSetTitle">Riviera Bistro</span>
-      <div class="reel-pips" id="reelPips"><span class="rpip cur">I</span><span class="rpip">II</span><span class="rpip">III</span><span class="rpip">IV</span></div>
     </div>
     <div class="hud-col wax-wrap" title="6-Notch China-Marker Wax Pencil">
       <span class="hud-kicker" id="hudWaxCount">6 / 6 WAX</span>
       <svg class="wax-pencil" viewBox="0 0 136 20" aria-label="China-Marker Wax Pencil">
         <polygon points="2,10 18,4 18,16" fill="#E63B2E" stroke="#14110E" stroke-width="1.2"/><polygon points="2,10 10,7 10,13" fill="#FF7962"/>
         <rect x="18" y="4" width="10" height="12" fill="#EFE4CC" stroke="#14110E" stroke-width="1.1"/><line x1="23" y1="4" x2="23" y2="16" stroke="#A6947A" stroke-width="1"/>
-        <rect id="waxSeg1" class="wax-seg" data-lit="1" x="29" y="4" width="16" height="12" rx="1" stroke="#14110E" stroke-width="1.1"/>
-        <rect id="waxSeg2" class="wax-seg" data-lit="1" x="46" y="4" width="16" height="12" rx="1" stroke="#14110E" stroke-width="1.1"/>
-        <rect id="waxSeg3" class="wax-seg" data-lit="1" x="63" y="4" width="16" height="12" rx="1" stroke="#14110E" stroke-width="1.1"/>
-        <rect id="waxSeg4" class="wax-seg" data-lit="1" x="80" y="4" width="16" height="12" rx="1" stroke="#14110E" stroke-width="1.1"/>
-        <rect id="waxSeg5" class="wax-seg" data-lit="1" x="97" y="4" width="16" height="12" rx="1" stroke="#14110E" stroke-width="1.1"/>
-        <rect id="waxSeg6" class="wax-seg" data-lit="1" x="114" y="4" width="16" height="12" rx="1" stroke="#14110E" stroke-width="1.1"/>
+        <g stroke="#14110E" stroke-width="1.1">
+          <rect id="waxSeg1" class="wax-seg" data-lit="1" x="29" y="4" width="16" height="12" rx="1"/>
+          <rect id="waxSeg2" class="wax-seg" data-lit="1" x="46" y="4" width="16" height="12" rx="1"/>
+          <rect id="waxSeg3" class="wax-seg" data-lit="1" x="63" y="4" width="16" height="12" rx="1"/>
+          <rect id="waxSeg4" class="wax-seg" data-lit="1" x="80" y="4" width="16" height="12" rx="1"/>
+          <rect id="waxSeg5" class="wax-seg" data-lit="1" x="97" y="4" width="16" height="12" rx="1"/>
+          <rect id="waxSeg6" class="wax-seg" data-lit="1" x="114" y="4" width="16" height="12" rx="1"/>
+        </g>
         <rect x="130" y="4" width="5" height="12" rx="1" fill="#D9A848" stroke="#14110E" stroke-width="1"/>
       </svg>
     </div>
@@ -166,7 +169,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:radial-gradient(elli
       </div>
     </div>
     <div class="proof-strip" id="certProofStrip"><span>SET 01 · RIVIERA BISTRO ✓ 8/8</span><span>|</span><span>SET 02 · VENETIAN CANAL ✓ 7/7</span><span>|</span><span>SET 03 · SEASIDE BOARDWALK ✓ 7/7</span></div>
-    <div class="verdict-row"><span>SIGN-OFF CULPRIT DEPT (+500 BONUS):</span><div class="verdict-btns"><button class="vbtn" data-dept="PROPS" type="button">PROPS</button><button class="vbtn" data-dept="TEXT" type="button">TEXT</button><button class="vbtn" data-dept="RIGGING" type="button">RIGGING</button><button class="vbtn" data-dept="REFLECT" type="button">REFLECT</button></div></div>
+    <div class="reel-track" id="certReelTrack"><span class="rt-node done">✓ REEL I</span><span class="rt-bar done"></span><span class="rt-node next">REEL II</span><span class="rt-bar"></span><span class="rt-node">REEL III</span><span class="rt-bar"></span><span class="rt-node">REEL IV</span></div>
+    <div class="verdict-row" id="certVerdictRow"><span id="certVerdictLabel">SIGN-OFF CULPRIT DEPT (+500 BONUS):</span><div class="verdict-btns"><button class="vbtn" data-dept="PROPS" type="button">PROPS</button><button class="vbtn" data-dept="TEXT" type="button">TEXT</button><button class="vbtn" data-dept="RIGGING" type="button">RIGGING</button><button class="vbtn" data-dept="REFLECT" type="button">REFLECT</button></div></div>
     <div class="stamp-row" id="certStamps"><span class="stamp-pill">★ CLEAN CUT</span><span class="stamp-pill">★ COLD GATE</span><span class="stamp-pill">★ SHARP PENCIL</span></div>
     <div class="cert-actions"><button class="cta-ghost" id="btnCertReplay" type="button">RESHOOT SET [R]</button><button class="cta-primary" id="btnCertNext" type="button">LOAD REEL II →</button></div>
   </div>
