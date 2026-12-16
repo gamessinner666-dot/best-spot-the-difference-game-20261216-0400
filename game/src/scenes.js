@@ -62,14 +62,15 @@ const sail=(id,x,y,s,hull,stripe,o={})=>N(id,'sailboat',{x,y,s,hull,stripe,...o}
 function setRivieraBistro() {
   return mk('riviera-bistro',0,'Riviera Bistro','Sunlit coastal terrace · 1962',196201,78,8,[
     sky(278,486,60,{top:'#438FBC',mid:'#8BC8DE',horizon:'#FCE8C2'}),cld([[118,54,.95],[356,72,.84],[522,98,.7]]),
-    N('hills','hills',{baseY:222,bottomY:278,color:'#638C9E',peaks:[[364,174],[452,156],[542,182]],village:[[432,194,11,8],[445,196,10,7],[457,192,12,9],[471,197,9,6]]}),
-    wtr('sea',336,218,256,170,{color:'#247E9A',ripples:22,sunGlintX:484}),
+    N('hills','hills',{baseY:222,bottomY:278,color:'#638C9E',peaks:[[364,174],[452,156],[542,182]],lighthouse:[548,180],village:[[398,199,11,9],[411,196,12,12],[424,193,11,15],[436,196,12,12],[449,192,12,16],[470,195,12,13],[484,197,11,11],[496,194,12,14],[509,198,11,10]]}),
+    wtr('sea',336,218,256,170,{color:'#247E9A',ripples:28,sunGlintX:484,quay:true}),
     sail('boat-far',516,244,.72,R,T,{dir:-1,pennant:G}),sail('boat-near',432,294,1.05,'#2B5B78',R,{pennant:G}),
-    N('boat-refl','reflection',{x:432,y:304,w:46,h:28,color:R,alpha:.36}),
-    gnd('terrace',378,'#E2C9A0','cobble',{castPoly:[[0,378],[362,378],[304,434],[0,434]]}),
+    N('boat-refl','reflection',{x:432,y:304,w:46,h:32,color:R,alpha:.48,shape:'sail',dir:1}),
+    gnd('terrace',378,'#E2C9A0','cobble',{castPoly:[[0,378],[362,378],[286,448],[0,448]],sunPool:[270,484,168],pergolaShade:true}),
     N('quay-rail','railing',{x:358,y:354,w:234,h:26}),N('bike','bicycle',{x:454,y:368}),
-    fac('bistro-wall',0,122,362,264,'#F4E4C4',{dadoColor:'#CBB48E',dadoH:52,quoins:true}),
-    rf('bistro-roof',-4,82,372,46,{color:K,slope:14,chimney:true,chimneyX:.18}),
+    fac('bistro-wall',0,122,362,264,'#F4E4C4',{dadoColor:'#CBB48E',dadoH:52,quoins:true,poster:[122,314]}),
+    rf('bistro-roof',-4,82,372,46,{color:K,slope:14,chimney:true,chimneyX:.18,smoke:true}),
+    N('festoon','festoon',{x0:356,y0:162,x1:546,y1:292,count:6,sag:28}),
     N('vine-tl','vine',{x:0,y:0,w:122,h:108}),N('vane','weathervane',{x:302,y:66}),
     brd('gull-1',410,124,{flying:true}),brd('gull-2',454,108,{flying:true,s:.82}),
     win('win-left',58,156,46,58,E),win('win-right',254,156,46,58,E),
@@ -78,9 +79,9 @@ function setRivieraBistro() {
     dr('door',152,292,54,92,B,'14',{arched:true}),win('win-shop',44,298,72,56,E,{panes:6,warmGlow:true}),
     N('awning','awning',{x:24,y:266,w:318,h:42,bulbs:true}),cyp('cypress',384,378,124,30),lmp('lamp',548,382,86),
     N('chalkboard','chalkboard',{x:256,y:344,w:44,h:60}),umb('umbrella',472,422,52,T),
-    N('chair-1','chair',{x:96,y:466}),N('chair-2','chair',{x:196,y:466,dir:-1}),tbl('table-1',146,470,{r:38,cupColor:T}),
+    N('chair-1','chair',{x:96,y:466}),N('chair-2','chair',{x:196,y:466,dir:-1}),tbl('table-1',146,470,{r:38,cupColor:T,paper:true}),
     N('chair-3','chair',{x:418,y:486,color:T}),tbl('table-2',472,488,{r:36,stripe:T,moka:false,cupSide:'right',cupColor:R,croissant:false,bottle:true}),
-    cyp('citrus-r',338,402,68,32,{style:'round',color:'#467848',fruit:5,fruitColor:'#F4C948'}),
+    cyp('citrus-r',338,402,68,32,{style:'round',color:'#467848',fruit:5,fruitColor:'#F4C948',urn:true}),
     pot('pots-fg',48,554,[[0,0,15,28,K,W],[26,4,10,18,G,T]]),prp('crate-r',540,540,'ropeCoil',{s:1.2}),
     cat('cat',326,528),pot('pots',26,404,[[0,0,13,26,K,W],[24,4,10,18,T]]),brd('pigeon',256,518,{s:1.05}),
   ],[
@@ -181,7 +182,7 @@ function setPoolsideMotel() {
     S('palm-coconuts','palm-r',556,156,22,2,'c','Palm Fronds','fewer fronds',{fronds:4,coconuts:0}),
     S('win-m1-open','win-m1',155,256,22,2,'s','Suite Window','shutters opened',{open:true}),
     S('lounger-b-towel','lounger-b',484,528,22,3,'s','Blue Towel','towel missing',{towel:null}),
-    S('pots-pool','pots-m',432,330,20,3,'c','Planters','blue pot missing',{pots:[{dx:0,r:12,h:22,color:R,band:W}]}),
+    S('pots-pool','pots-m',432,330,20,3,'c','Planters','blue pot missing',{pots:[[0,0,12,22,R,W]]}),
   ]);
 }
 
@@ -205,7 +206,7 @@ function setPlazaFountain() {
     S('sign-piazza','sign-p',296,224,24,2,'i','Piazza Plaque','reads PIAZZA LUNA',{text:'PIAZZA LUNA',bg:'#7D3B32'}),
     S('table-moka-p','table-p1',106,486,22,2,'s','Espresso Pot','moka pot removed',{moka:false,bottle:true}),
     S('lamp-piazza','lamp-p',492,378,22,2,'m','Piazza Lamp','unlit square head',{lit:false,headStyle:'square'}),
-    S('pots-piazza','pots-p',500,520,22,2,'m','Terracotta Urns','green glazed swap',{pots:[{dx:0,r:15,h:30,color:'#3E7A56',band:W},{dx:28,dy:4,r:11,h:20,color:G}]}),
+    S('pots-piazza','pots-p',500,520,22,2,'m','Terracotta Urns','green glazed swap',{pots:[[0,0,15,30,'#3E7A56',W],[28,4,11,20,G]]}),
     S('pigeon-p1','pigeon-1',214,518,18,3,'f','Piazza Pigeon','facing left',{dir:-1}),
     S('cat-piazza','cat-p',176,354,20,3,'f','Archway Cat','awake & tail down',{awake:true,tailDir:-1}),
   ]);
@@ -243,7 +244,8 @@ function setMedinaRooftop() {
     sky(206,484,62,{top:'#3B6F9C',mid:'#D69474',horizon:'#FCD59C',sunR:22,kasbah:true,kasbahY:132,minaretX:396}),
     cld([[146,60,.9],[320,50,.78]],{top:'#FFF5E0',mid:'#F9DAB4',shade:'#C49A8E'}),
     gnd('courtyard',344,'#E4C396','tiles',{tileSize:28,tileAlt:T,castPoly:[[0,344],[592,344],[540,390],[0,390]]}),
-    fac('wall-main',0,132,592,218,'#D9885D',{dadoColor:'#25627A',dadoH:46,zellige:true}),fac('wall-top',0,112,592,22,'#E69F74',{merlons:true}),
+    fac('wall-main',0,132,592,218,'#D9885D',{dadoColor:'#25627A',dadoH:46,zellige:true,corbels:true}),fac('wall-top',0,112,592,22,'#E69F74',{merlons:true}),
+    N('vine-m','vine',{x:0,y:106,w:78,h:68,flower:'#E45276'}),
     arc('arch-l',38,196,98,152,'#543025',{horseshoe:true,recess:true}),arc('arch-r',454,196,98,152,'#543025',{horseshoe:true,recess:true}),
     dr('door-mid',264,234,64,114,'#245B82','27',{arched:true}),win('win-m7',164,148,42,46,T),clk('clock-m7',296,170,18,2,15,{style:'zellige'}),
     N('rug-l','rug',{x:162,y:232,w:54,h:78,bg:'#B93A2E'}),N('rug-r','rug',{x:374,y:232,w:54,h:78,bg:'#286C7E',motif:'chevron'}),
@@ -258,7 +260,7 @@ function setMedinaRooftop() {
     S('fountain-m','fountain-m',296,444,24,1,'c','Courtyard Jets','five jets & no finial',{jets:5,finial:false}),
     S('clock-m7','clock-m7',296,170,20,1,'i','Riad Clock','reads 7:50 instead of 2:15',{hour:7,min:50}),
     S('arch-lantern-hero','arch-l',87,260,24,2,'m','Brass Arch Lantern','glowing pendant extinguished',{lanternLit:false,keystone:false},true),
-    S('pots-m7','pots-l',82,448,24,2,'c','Amphora Trio','small blue vase removed',{pots:[{dx:0,r:16,h:34,color:K,band:T},{dx:30,dy:6,r:12,h:22,color:G,band:W}]}),
+    S('pots-m7','pots-l',82,448,24,2,'c','Amphora Trio','small blue vase removed',{pots:[[0,0,16,34,K,T],[30,6,12,22,G,W]]}),
     S('teapot-m','teapot',506,464,22,2,'s','Inlaid Brass Teapot','mint-tea pot removed',{hidden:true}),
     S('palm-m','palm-m',538,152,24,2,'c','Date Palm','fewer fronds & no coconuts',{fronds:4,coconuts:0}),
     S('rug-right','rug-r',401,270,24,2,'p','Teal Kilim Rug','diamond motif & plum dye',{motif:'diamond',bg:'#7A3B54'}),
@@ -281,13 +283,13 @@ function setCeramicCourtyard() {
     clk('clock-k',318,164,16,1,45,{rimColor:K}),cat('cat-k',326,524,{color:'#4A4648'}),N('vane-k','weathervane',{x:96,y:84}),bnt('bunting-k',368,146,544,182,{count:6}),
   ],[
     S('kiln-glow','kiln',486,344,24,1,'m','Kiln Fire','fire extinguished',{glow:false},true),
-    S('pots-top-swap','pots-top',144,426,26,1,'c','Drying Vases','green vase removed',{pots:[{dx:0,r:13,h:28,color:T,band:W},{dx:34,r:15,h:34,color:K,band:G},{dx:100,r:14,h:30,color:G,band:T}]}),
+    S('pots-top-swap','pots-top',144,426,26,1,'c','Drying Vases','green vase removed',{pots:[[0,0,13,28,T,W],[34,0,15,34,K,G],[100,0,14,30,G,T]]}),
     S('sign-k-txt','sign-k',200,176,24,1,'i','Studio Sign','reads CLAY WORKS',{text:'CLAY WORKS',emblem:'star'}),
     S('awning-k-inv','awning-k',90,292,24,1,'p','Side Awning','center scallop patched teal',{patchStripe:2,patchColor:T}),
     S('win-k2-open','win-k2',305,240,22,2,'s','East Window','shutters opened',{open:true}),
     S('door-k-num','door-k',195,314,24,2,'i','Studio Door','numbered 15 & blue',{number:'15',color:T}),
     S('bench-drawers','bench-k',168,482,24,2,'c','Potter Bench','2 drawers & vise',{drawers:2,vise:true}),
-    S('pots-floor-col','pots-floor',422,504,24,2,'m','Floor Amphorae','center urn crimson',{pots:[{dx:0,r:18,h:38,color:K,band:W},{dx:40,dy:4,r:14,h:28,color:'#B83A2E',band:G},{dx:74,dy:6,r:12,h:22,color:G}]}),
+    S('pots-floor-col','pots-floor',422,504,24,2,'m','Floor Amphorae','center urn crimson',{pots:[[0,0,18,38,K,W],[40,4,14,28,'#B83A2E',G],[74,6,12,22,G]]}),
     S('clock-k-time','clock-k',318,164,18,2,'i','Studio Clock','reads 8:10',{hour:8,min:10}),
     S('vane-k-dir','vane-k',96,78,20,2,'o','Roof Vane','pointing left',{dir:-1}),
     S('bunting-k-cnt','bunting-k',456,174,22,3,'c','Yard Pennants','two removed',{count:4}),
@@ -307,7 +309,7 @@ function setTimberWoodshop() {
   ],[
     S('peg-square','pegboard',312,168,24,1,'o','Carpenter Square','flipped left & 3 saws',{squareDir:-1,saws:3},true),
     S('bench-vise','bench-w',142,368,26,1,'s','Bench Vise & Plane','vise removed & teal plane',{vise:false,planeColor:T,drawers:3}),
-    S('pots-w-swap','pots-w',502,442,22,1,'m','Glue Crockery','teal glaze & missing jar',{pots:[{dx:0,r:13,h:26,color:T,band:G}]}),
+    S('pots-w-swap','pots-w',502,442,22,1,'m','Glue Crockery','teal glaze & missing jar',{pots:[[0,0,13,26,T,G]]}),
     S('clock-w-time','clock-w',296,58,22,1,'i','Shop Clock','reads 3:50',{hour:3,min:50}),
     S('win-w1-shut','win-w1',93,118,26,2,'s','West Window','shutters closed',{open:false}),
     S('chalk-w-txt','chalk-w',60,392,22,2,'i','Cut List','reads MILL',{header:'MILL',lines:2}),
@@ -378,17 +380,20 @@ function setAlpineMeadow() {
 
 function setBathysphereDeck() {
   return mk('bathysphere-deck',3,'Bathysphere Deck','1962 ocean research vessel aft deck',196212,64,12,[
-    sky(214,102,60),cld([[268,62,1],[472,54,.85]]),wtr('ocean',0,206,592,152,{color:'#226C86',ripples:26,sunGlintX:102}),
-    sail('sail-b',486,248,.78,W,R,{dir:-1}),gnd('deck-b',356,'#CFA97A','planks'),N('rail-b','railing',{x:0,y:328,w:592,posts:14}),
-    fac('cabin-b',0,156,190,198,'#F2E7D2',{dadoColor:'#2B5B78',dadoH:46}),rf('cabin-roof',-4,132,198,28,{color:R,slope:6}),
+    sky(214,102,158,{top:'#132A46',mid:'#1F4E70',low:'#4B7A8C',horizon:'#E8A26A',sunR:25,twilight:true}),
+    cld([[268,62,1],[472,54,.85]],{top:'#F8E6CE',mid:'#D6B8A6',shade:'#6B7F96'}),
+    wtr('ocean',0,206,592,152,{color:'#164E6B',ripples:28,sunGlintX:102}),
+    sail('sail-b',486,248,.78,W,R,{dir:-1}),gnd('deck-b',356,'#BA8E5E','planks',{castPoly:[[0,356],[220,356],[174,412],[0,412]]}),
+    N('rail-b','railing',{x:0,y:328,w:592,posts:14}),
+    fac('cabin-b',0,156,190,198,'#E9DCC4',{dadoColor:'#214B66',dadoH:46}),rf('cabin-roof',-4,132,198,28,{color:R,slope:6}),
     sgn('sign-b',34,176,138,'RV TRITON IV','anchor'),dr('door-b',112,246,48,98,R,'04',{knobSide:'left'}),
-    win('win-b',38,226,48,52,'#2B5B78',{open:false}),clk('clock-b',102,146,13,9,30),
-    N('crane-b','crane',{x:256,y:144,w:128,h:218,hookLen:48}),N('bathy','bathysphere',{x:384,y:282,r:48}),
-    N('bathy-refl','reflection',{x:384,y:334,w:62,h:22,color:G,stripeColor:R,alpha:.34}),bnt('bunting-b',184,144,552,162,{count:9,sag:24}),
+    win('win-b',38,226,48,52,'#2B5B78',{open:true,warmGlow:true}),clk('clock-b',102,146,13,9,30),
+    N('crane-b','crane',{x:256,y:144,w:128,h:218,hookLen:48,flood:true}),N('bathy','bathysphere',{x:384,y:282,r:48}),
+    N('bathy-refl','reflection',{x:384,y:334,w:66,h:26,color:G,stripeColor:R,alpha:.56,shape:'bell'}),bnt('bunting-b',184,144,552,162,{count:9,sag:24}),
     prp('helmet-1',256,454,'helmet',{color:G,s:1.25}),prp('helmet-2',304,462,'helmet',{color:'#C97A3E',s:1.15}),
     prp('lifering-b',524,342,'lifering',{s:1.05}),prp('rope-b',468,482,'ropeCoil',{s:1.3}),
     N('chalk-b','chalkboard',{x:48,y:448,w:48,h:64,header:'DEPTH',lines:4,accent:'#7CD4E8'}),
-    tbl('table-b',164,492,{stripe:'#2B5B78',cupSide:'right',croissant:false,bottle:true}),prp('flag-b',548,494,'flag',{color:G,s:1.2}),brd('gull-b1',204,98,{flying:true}),
+    tbl('table-b',164,492,{stripe:'#2B5B78',cupSide:'right',croissant:false,bottle:true,paper:true}),prp('flag-b',548,494,'flag',{color:G,s:1.2}),brd('gull-b1',204,98,{flying:true}),
   ],[
     S('bathy-ports','bathy',384,282,28,1,'c','Bathysphere Hull','2 portholes & hatch open',{portholes:2,hatchOpen:true}),
     S('sign-b-txt','sign-b',103,188,24,1,'i','Vessel Nameplate','reads RV NEREUS',{text:'RV NEREUS',emblem:'star'}),
@@ -403,5 +408,5 @@ function setBathysphereDeck() {
     S('rope-b-miss','rope-b',468,482,20,2,'s','Hawser Coil','coil missing',{hidden:true}),
     S('sail-b-dir','sail-b',486,230,22,3,'o','Horizon Sloop','sailing right',{dir:1,stripe:T}),
     S('gull-b1-miss','gull-b1',204,98,18,3,'f','Sea Gull','missing in sky',{hidden:true}),
-  ]);
+  ],{finalePinned:['bathy-ports','sign-b-txt','helmet-2-miss','chalk-b-txt','bunting-b-cnt','lifering-b-col','door-b-num','table-b-moka','rope-b-miss','bathy-refl-hero','flag-b-dir','sail-b-dir']});
 }

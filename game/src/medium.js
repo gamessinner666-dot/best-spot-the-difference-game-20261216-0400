@@ -144,8 +144,15 @@ export function mulberry32(a) {
 }
 
 export function shiftColor(hex, delta) {
-  const c = hex.replace('#', ''), n = parseInt(c.length === 3 ? c.replace(/(.)/g, '$1$1') : c, 16);
-  return `rgb(${clampByte(((n >> 16) & 255) + delta)},${clampByte(((n >> 8) & 255) + delta)},${clampByte((n & 255) + delta)})`;
+  let r, g, b;
+  if (hex.startsWith('rgb')) {
+    const m = hex.match(/\d+/g); r = +m[0]; g = +m[1]; b = +m[2];
+  } else {
+    const c = hex.replace('#', ''), n = parseInt(c.length === 3 ? c.replace(/(.)/g, '$1$1') : c, 16);
+    r = (n >> 16) & 255; g = (n >> 8) & 255; b = n & 255;
+  }
+  const h = (v) => clampByte(v).toString(16).padStart(2, '0');
+  return `#${h(r + delta)}${h(g + delta)}${h(b + delta)}`;
 }
 
 const clampByte = (v) => (v < 0 ? 0 : v > 255 ? 255 : v | 0);
