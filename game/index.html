@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MATCHCUT — 1962 Technicolor Film Continuity Bench</title>
+<style>
+:root{--desk:#161412;--edge:#0E0C0A;--brass:#B89049;--gold:#F4C452;--red:#E63B2E;--ivory:#F5EFE3;--muted:#B6AA96;--line:rgba(245,239,227,.14);--serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Georgia,serif;--mono:"Cascadia Mono",Consolas,ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#201C19 0%,var(--desk) 58%,var(--edge) 100%);color:var(--ivory);font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,sans-serif;user-select:none;display:flex;align-items:center;justify-content:center}
+.bench{width:1280px;height:800px;padding:10px 20px;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.masthead{height:68px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:0 4px 6px}
+.brand{display:flex;flex-direction:column;gap:3px}.brand-row{display:flex;align-items:baseline;gap:12px}
+.brand h1{font-family:var(--serif);font-size:27px;font-weight:700;letter-spacing:.08em;line-height:1}
+.brand-year{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--brass);text-transform:uppercase}.hook{font-size:13px;color:var(--muted)}
+.hud-right{display:flex;align-items:center;gap:20px}
+.hud-col{display:flex;flex-direction:column;align-items:flex-end;gap:2px;padding-left:20px;border-left:1px solid var(--line)}.hud-col:first-child{border-left:none;padding-left:0}
+.hud-kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:#9E9382;text-transform:uppercase}
+.hud-set-title{font-family:var(--serif);font-size:15.5px;font-weight:700;color:#EFE6D6}
+.wax-wrap{display:flex;flex-direction:column;align-items:flex-end;gap:4px}.wax-pencil{width:136px;height:20px;display:block}
+.wax-seg{fill:var(--red);transition:opacity .2s,fill .2s}.wax-seg[data-lit="0"]{fill:#352E29;opacity:.55}
+.counter-col{min-width:122px}
+.left-num{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:25px;font-weight:700;line-height:1.05;letter-spacing:.03em;color:var(--gold)}
+.left-num.urgent{color:#FF624D}.left-num.cold{color:#8AE0FF}
+.found-sub{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:11px;letter-spacing:.08em;color:#CFC5B4}
+.stage-wrap{width:1240px;height:634px;position:relative;display:flex;align-items:center;justify-content:center}
+#stageCanvas{width:1240px;height:634px;display:block;cursor:crosshair;box-shadow:0 18px 36px rgba(0,0,0,.52);border-radius:8px}
+.tray{height:44px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:4px 4px 0;font-family:var(--mono);white-space:nowrap}
+.tray-group{display:flex;align-items:center;gap:12px;white-space:nowrap}
+.tray-btn{background:none;border:none;color:#D7CEBE;white-space:nowrap;font-family:inherit;font-size:11px;font-weight:700;letter-spacing:.06em;padding:5px 3px;cursor:pointer;border-bottom:2px solid transparent}
+.tray-btn:hover{color:#FFF5DE}.tray-btn:focus-visible{outline:1px solid var(--gold);outline-offset:2px}
+.tray-btn.is-active{color:var(--gold);border-bottom-color:var(--gold)}.tray-btn.hint-btn{color:#F7CB5C}
+.tray-div{width:1px;height:16px;background:var(--line);flex-shrink:0}.tray-set{font-size:11px;color:#ECE3D2;letter-spacing:.06em;white-space:nowrap}
+.overlay{position:absolute;inset:0;background:rgba(16,13,11,.78);display:none;align-items:center;justify-content:center;z-index:20}.overlay.is-open{display:flex}
+.slate-sheet{width:980px;padding:34px 42px 32px;background:#F4ECDC;color:#231C17;border:2px solid #2C241E;box-shadow:0 28px 64px rgba(0,0,0,.7),inset 0 0 0 5px #F4ECDC,inset 0 0 0 6.5px var(--brass);position:relative}
+.slate-head{display:flex;align-items:flex-end;justify-content:space-between;border-bottom:1.5px solid #2A211B;padding-bottom:14px;margin-bottom:22px}
+.slate-head h2{font-family:var(--serif);font-size:32px;letter-spacing:.06em;line-height:1}.slate-sub{font-size:14px;color:#5B4E42;margin-top:6px}
+.slate-tag{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.12em;color:#B4382A;text-transform:uppercase}
+.diagram-row{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-bottom:24px}
+.diag-card{border-top:1px solid rgba(35,28,23,.24);padding-top:12px}.diag-svg{width:100%;height:118px;display:block;margin-bottom:10px}
+.diag-step{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.1em;color:#B4382A;margin-bottom:4px}
+.diag-card h3{font-family:var(--serif);font-size:17px;margin-bottom:5px}.diag-card p{font-size:13px;line-height:1.45;color:#4A3E35}
+.slate-foot{display:flex;align-items:center;justify-content:space-between;border-top:1.5px solid #2A211B;padding-top:18px}
+.mode-strip{display:flex;align-items:center;gap:10px}
+.mode-btn{background:transparent;border:1.5px solid #6E5C4B;color:#2B221B;font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.06em;padding:8px 13px;cursor:pointer}
+.mode-btn.is-active{background:#231C17;border-color:#231C17;color:#F5E6C4}
+.cta-primary{background:#CE3B2C;color:#FFF8EC;border:2px solid #231C17;font-family:var(--mono);font-size:14px;font-weight:700;letter-spacing:.1em;padding:12px 28px;cursor:pointer;box-shadow:3px 3px 0 #231C17}
+.cta-primary:hover{background:#DF4434}
+.cta-ghost{background:transparent;color:#2B221B;border:1.5px solid #4E4035;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.08em;padding:11px 18px;cursor:pointer}
+.cert-sheet{width:790px;padding:34px 44px 30px;background:#F5EFE1;color:#231C17;border:2px solid #261E19;box-shadow:0 28px 64px rgba(0,0,0,.72),inset 0 0 0 6px #F5EFE1,inset 0 0 0 7.5px #B68C44;position:relative}
+.cert-sprocket{position:absolute;top:26px;bottom:26px;width:10px;display:flex;flex-direction:column;justify-content:space-between}
+.cert-sprocket.left{left:13px}.cert-sprocket.right{right:13px}.cert-sprocket i{display:block;width:8px;height:14px;border-radius:2px;background:#2A221C;opacity:.24}
+.rubber-stamp{position:absolute;top:24px;right:34px;border:3px solid #C93628;color:#C93628;padding:6px 14px;font-family:var(--mono);font-size:15px;font-weight:700;letter-spacing:.14em;transform:rotate(-5deg);box-shadow:inset 0 0 0 1px rgba(201,54,40,.45)}
+.cert-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:#7C6546;text-transform:uppercase}
+.cert-sheet h2{font-family:var(--serif);font-size:30px;margin:6px 0 18px;padding-right:190px}
+.cert-grid{display:grid;grid-template-columns:110px 1fr;gap:24px;align-items:center;border-top:1.5px solid #2A211B;border-bottom:1.5px solid #2A211B;padding:20px 0;margin-bottom:16px}
+.grade-seal{width:96px;height:96px;border-radius:50%;background:#231C17;color:#F5C95A;border:3px double #C89B46;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.grade-seal small{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:#D8C7A4}.grade-seal strong{font-family:var(--serif);font-size:42px;line-height:1}
+.cert-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 20px}
+.stat-cell span{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:#6E5D4E;text-transform:uppercase}
+.stat-cell strong{font-family:var(--mono);font-size:18px;color:#1E1713}
+.proof-strip{display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.05em;color:#544332;background:rgba(182,140,68,.14);border:1px solid rgba(142,109,54,.35);padding:7px 12px;margin-bottom:14px}
+.stamp-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.stamp-pill{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;padding:5px 10px;border:1.5px solid #8E6D36;color:#5C431B;background:rgba(232,184,72,.16)}
+.cert-actions{display:flex;align-items:center;justify-content:space-between}
+</style>
+</head>
+<body>
+<div class="bench">
+<header class="masthead">
+  <div class="brand">
+    <div class="brand-row"><h1>MATCHCUT</h1><span class="brand-year">1962 · 70MM CONTINUITY BENCH</span></div>
+    <p class="hook">Two takes, one set. Catch every continuity slip before the film burns.</p>
+  </div>
+  <div class="hud-right">
+    <div class="hud-col"><span class="hud-kicker" id="hudSetLabel">REEL I · SET 01 OF 12</span><span class="hud-set-title" id="hudSetTitle">Riviera Bistro</span></div>
+    <div class="hud-col wax-wrap" title="6-Notch China-Marker Wax Pencil">
+      <span class="hud-kicker" id="hudWaxCount">6 / 6 WAX</span>
+      <svg class="wax-pencil" viewBox="0 0 136 20" aria-label="China-Marker Wax Pencil">
+        <polygon points="2,10 18,4 18,16" fill="#E63B2E" stroke="#14110E" stroke-width="1.2" /><polygon points="2,10 10,7 10,13" fill="#FF7962" />
+        <rect x="18" y="4" width="10" height="12" fill="#EFE4CC" stroke="#14110E" stroke-width="1.1" /><line x1="23" y1="4" x2="23" y2="16" stroke="#A6947A" stroke-width="1" />
+        <rect id="waxSeg1" class="wax-seg" data-lit="1" x="29" y="4" width="16" height="12" rx="1" stroke="#14110E" stroke-width="1.1" />
+        <rect id="waxSeg2" class="wax-seg" data-lit="1" x="46" y="4" width="16" height="12" rx="1" stroke="#14110E" stroke-width="1.1" />
+        <rect id="waxSeg3" class="wax-seg" data-lit="1" x="63" y="4" width="16" height="12" rx="1" stroke="#14110E" stroke-width="1.1" />
+        <rect id="waxSeg4" class="wax-seg" data-lit="1" x="80" y="4" width="16" height="12" rx="1" stroke="#14110E" stroke-width="1.1" />
+        <rect id="waxSeg5" class="wax-seg" data-lit="1" x="97" y="4" width="16" height="12" rx="1" stroke="#14110E" stroke-width="1.1" />
+        <rect id="waxSeg6" class="wax-seg" data-lit="1" x="114" y="4" width="16" height="12" rx="1" stroke="#14110E" stroke-width="1.1" />
+        <rect x="130" y="4" width="5" height="12" rx="1" fill="#D9A848" stroke="#14110E" stroke-width="1" />
+      </svg>
+    </div>
+    <div class="hud-col counter-col"><span class="left-num" id="hudLeftNum">5 LEFT</span><span class="found-sub" id="hudFoundSub">3 / 8 FOUND</span></div>
+  </div>
+</header>
+<main class="stage-wrap"><canvas id="stageCanvas" width="1240" height="634" aria-label="Take A and Take B bench"></canvas></main>
+<footer class="tray">
+  <div class="tray-group">
+    <button class="tray-btn hint-btn" id="btnHint" type="button">[H] HINT</button><span class="tray-div"></span>
+    <button class="tray-btn" id="btnLoupe" type="button">[Z] 2× LOUPE</button><span class="tray-div"></span>
+    <button class="tray-btn is-active" id="btnSync" type="button">[G] SYNC</button>
+  </div>
+  <div class="tray-group">
+    <button class="tray-btn" id="btnPrevSet" type="button">‹</button><span class="tray-set" id="traySetIdx">01 / 12</span><button class="tray-btn" id="btnNextSet" type="button">›</button>
+    <span class="tray-div"></span>
+    <button class="tray-btn is-active" data-mode="feature" type="button">FEATURE</button>
+    <button class="tray-btn" data-mode="rush" type="button">RUSH</button>
+    <button class="tray-btn" data-mode="daily" type="button">DAILY</button>
+    <button class="tray-btn" data-mode="zen" type="button">ZEN</button>
+  </div>
+  <div class="tray-group">
+    <button class="tray-btn" id="btnReshoot" type="button">[R] RESHOOT</button><span class="tray-div"></span>
+    <button class="tray-btn" id="btnAudio" type="button">[M] SFX</button><span class="tray-div"></span>
+    <button class="tray-btn" id="btnGuide" type="button">[?] GUIDE</button>
+  </div>
+</footer>
+<div class="overlay" id="howtoOverlay" role="dialog" aria-label="How to Play MATCHCUT">
+  <div class="slate-sheet">
+    <div class="slate-head">
+      <div><h2>MATCHCUT · CONTINUITY GUIDE</h2><p class="slate-sub">Compare Take A (Master) against Take B (Reshoot) across 12 sunlit Technicolor sets in 4 escalating reels.</p></div>
+      <span class="slate-tag">4 REELS · 150+ SLIPS</span>
+    </div>
+    <div class="diagram-row">
+      <div class="diag-card">
+        <svg class="diag-svg" viewBox="0 0 280 118"><rect x="4" y="8" width="126" height="100" rx="3" fill="#231D19"/><rect x="150" y="8" width="126" height="100" rx="3" fill="#231D19"/><rect x="10" y="14" width="114" height="88" fill="#8BC8DE"/><rect x="156" y="14" width="114" height="88" fill="#8BC8DE"/><rect x="10" y="64" width="114" height="38" fill="#E2C9A0"/><rect x="156" y="64" width="114" height="38" fill="#E2C9A0"/><rect x="18" y="34" width="54" height="52" fill="#F4E4C4" stroke="#3A281E" stroke-width="1.3"/><rect x="164" y="34" width="54" height="52" fill="#F4E4C4" stroke="#3A281E" stroke-width="1.3"/><polygon points="15,35 45,20 75,35" fill="#C95A3D" stroke="#3A281E" stroke-width="1.2"/><polygon points="161,35 191,20 221,35" fill="#C95A3D" stroke="#3A281E" stroke-width="1.2"/><circle cx="96" cy="54" r="12" fill="#FAF4E6" stroke="#C9923A" stroke-width="2"/><line x1="96" y1="54" x2="96" y2="45" stroke="#3A281E" stroke-width="1.6"/><line x1="96" y1="54" x2="104" y2="54" stroke="#3A281E" stroke-width="1.6"/><circle cx="242" cy="54" r="12" fill="#FAF4E6" stroke="#C9923A" stroke-width="2"/><line x1="242" y1="54" x2="235" y2="54" stroke="#3A281E" stroke-width="1.6"/><line x1="242" y1="54" x2="242" y2="63" stroke="#3A281E" stroke-width="1.6"/><circle cx="96" cy="54" r="20" fill="none" stroke="#E43A2C" stroke-width="3.6"/><circle cx="242" cy="54" r="20" fill="none" stroke="#E43A2C" stroke-width="3.6"/><text x="140" y="63" text-anchor="middle" font-family="monospace" font-size="13" font-weight="700" fill="#B4382A">⇄</text></svg>
+        <div class="diag-step">STEP 01 · SPOT &amp; CIRCLE</div><h3>Click Either Take</h3>
+        <p>Spot every changed prop, clock, reflection, or pattern. Each find rings both plates and cools the lamp by <strong>+4s</strong>.</p>
+      </div>
+      <div class="diag-card">
+        <svg class="diag-svg" viewBox="0 0 280 118"><rect x="16" y="22" width="248" height="28" rx="4" fill="#231C17"/><polygon points="28,36 46,28 46,44" fill="#E63B2E"/><rect x="48" y="28" width="26" height="16" fill="#E63B2E"/><rect x="78" y="28" width="26" height="16" fill="#E63B2E"/><rect x="108" y="28" width="26" height="16" fill="#E63B2E"/><rect x="138" y="28" width="26" height="16" fill="#E63B2E"/><rect x="168" y="28" width="26" height="16" fill="#E63B2E"/><rect x="198" y="28" width="26" height="16" fill="#463E38"/><circle cx="242" cy="84" r="20" fill="#172A38" stroke="#7AD6FA" stroke-width="2.5"/><text x="242" y="90" text-anchor="middle" font-size="20" fill="#F5C954">★</text><text x="18" y="78" font-family="monospace" font-size="12" font-weight="700" fill="#231C17">3× STREAK → +1 WAX</text><text x="18" y="98" font-family="monospace" font-size="12" font-weight="700" fill="#1F607A">★ HERO SLIP → COLD GATE 8s</text></svg>
+        <div class="diag-step">STEP 02 · WAX &amp; HERO SLIPS</div><h3>Guard Your Wax Pencil</h3>
+        <p>Wrong clicks snap <strong>−1 Wax</strong> &amp; <strong>−4s</strong>. Chain 3 clean finds to restore wax; catch <strong>★ Hero Slips</strong> to freeze the lamp.</p>
+      </div>
+      <div class="diag-card">
+        <svg class="diag-svg" viewBox="0 0 280 118"><rect x="12" y="10" width="256" height="98" rx="5" fill="#211C18" stroke="#E63B2E" stroke-width="3.2"/><rect x="24" y="24" width="232" height="72" fill="#7AC0D8"/><rect x="24" y="64" width="232" height="32" fill="#257D96"/><polygon points="140,34 156,64 140,64" fill="#FAF4E4" stroke="#234154" stroke-width="1.1"/><polygon points="124,64 158,64 152,70 128,70" fill="#D14F38"/><rect x="114" y="4" width="52" height="16" rx="3" fill="#2A1210" stroke="#FF5E47" stroke-width="1.4"/><text x="140" y="15" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#FF8A75">0:14</text><path d="M110,32 L124,32 M110,32 L110,46 M170,32 L156,32 M170,32 L170,46 M110,78 L124,78 M110,78 L110,64 M170,78 L156,78 M170,78 L170,64" stroke="#F4BE3F" stroke-width="3" fill="none"/><circle cx="216" cy="58" r="18" fill="rgba(255,248,230,.28)" stroke="#E4B34C" stroke-width="3"/><line x1="229" y1="71" x2="241" y2="83" stroke="#E4B34C" stroke-width="4.5" stroke-linecap="round"/><text x="216" y="62" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#FFF8E2">2×</text></svg>
+        <div class="diag-step">STEP 03 · BEAT THE LAMP</div><h3>Feel the Frame Heat</h3>
+        <p>Watch the tungsten perimeter rail drain. Press <strong>[H]</strong> for a 2-stage golden crop bracket, or hold <strong>Right-Click / [Z]</strong> for the 2× loupe.</p>
+      </div>
+    </div>
+    <div class="slate-foot">
+      <div class="mode-strip">
+        <button class="mode-btn is-active" data-mode="feature" type="button">FEATURE CUT</button>
+        <button class="mode-btn" data-mode="rush" type="button">RUSH REEL</button>
+        <button class="mode-btn" data-mode="daily" type="button">DAILY</button>
+        <button class="mode-btn" data-mode="zen" type="button">ZEN</button>
+      </div>
+      <button class="cta-primary" id="btnStartReel" type="button">ROLL REEL I →</button>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="certOverlay" role="dialog" aria-label="Continuity Proof Certificate">
+  <div class="cert-sheet">
+    <div class="cert-sprocket left"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="cert-sprocket right"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="rubber-stamp" id="certStamp">REEL I · PASSED</div>
+    <div class="cert-kicker">MATCHCUT ARCHIVAL CONTINUITY LEDGER · 1962</div>
+    <h2 id="certTitle">Reel I Continuity Proof</h2>
+    <div class="cert-grid">
+      <div class="grade-seal"><small>GRADE</small><strong id="certGrade">S</strong></div>
+      <div class="cert-stats">
+        <div class="stat-cell"><span>Verified Finds</span><strong id="certSlips">22 SLIPS CAUGHT</strong></div>
+        <div class="stat-cell"><span>Accuracy</span><strong id="certAcc">100%</strong></div>
+        <div class="stat-cell"><span>Best Streak</span><strong id="certStreak">×8</strong></div>
+        <div class="stat-cell"><span>China-Marker Wax</span><strong id="certWax">6 / 6 CARRIED</strong></div>
+        <div class="stat-cell"><span>Continuity Score</span><strong id="certScore">3,840</strong></div>
+        <div class="stat-cell"><span>Reel Progress</span><strong id="certProgress">3 / 3 SETS</strong></div>
+      </div>
+    </div>
+    <div class="proof-strip" id="certProofStrip"><span>SET 01 · RIVIERA BISTRO ✓ 8/8</span><span>|</span><span>SET 02 · VENETIAN CANAL ✓ 7/7</span><span>|</span><span>SET 03 · SEASIDE BOARDWALK ✓ 7/7</span></div>
+    <div class="stamp-row" id="certStamps"><span class="stamp-pill">★ CLEAN CUT</span><span class="stamp-pill">★ COLD GATE</span><span class="stamp-pill">★ SHARP PENCIL</span></div>
+    <div class="cert-actions"><button class="cta-ghost" id="btnCertReplay" type="button">RESHOOT SET [R]</button><button class="cta-primary" id="btnCertNext" type="button">LOAD REEL II →</button></div>
+  </div>
+</div>
+<div class="overlay" id="burnOverlay" role="dialog" aria-label="Film Gate Burned">
+  <div class="cert-sheet">
+    <div class="rubber-stamp">GATE BURNED</div>
+    <div class="cert-kicker">TUNGSTEN PROJECTOR LAMP OVERHEATED</div>
+    <h2>Take B Melted in the Gate</h2>
+    <p style="margin-bottom:22px;color:#4C4036;font-size:14px;">Spot slips faster or catch a ★ Hero Slip to trigger an 8-second Cold Gate freeze.</p>
+    <div class="cert-actions"><span></span><button class="cta-primary" id="btnBurnRetry" type="button">RELOAD FILM SET →</button></div>
+  </div>
+</div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
