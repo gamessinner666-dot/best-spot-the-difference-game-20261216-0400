@@ -1,30 +1,32 @@
-// 12 bespoke sunlit Technicolor film sets across 4 escalating reels (150+ authored slips).
+// 24 playable Technicolor film sets across 8 escalating reels (12 Matinee + 12 Director's Cut, 300 verified slips).
 // Imported LAST in main.js so dossier-view/v1 highlights core engine modules first.
 
 import { hash32, mulberry32 } from './medium.js';
 
-export function buildReelCatalog() {
-  return [
+export function buildEightReelCatalog() {
+  const matinee = [
     setRivieraBistro(), setVenetianCanal(), setSeasideBoardwalk(),
     setPoolsideMotel(), setPlazaFountain(), setCanopyTreehouse(),
     setMedinaRooftop(), setCeramicCourtyard(), setTimberWoodshop(),
     setSlipwayDrydock(), setAlpineMeadow(), setBathysphereDeck(),
   ];
+  return [...matinee, ...matinee.map((sc, i) => synthesizeDirectorsCutSet(sc, i))];
 }
 
-export function dealSetSlips(scene, count, seed, pinnedIds = null) {
-  if (pinnedIds?.length) { const m = new Map(scene.slips.map((s) => [s.id, { ...s }])); return pinnedIds.map((id) => m.get(id)).filter(Boolean); }
-  const target = Math.min(count || scene.defaultCount, scene.slips.length), rng = mulberry32(hash32(seed, `deal:${scene.id}`));
-  const heroes = scene.slips.filter((s) => s.hero), normals = scene.slips.filter((s) => !s.hero);
-  shuffleSlips(heroes, rng); shuffleSlips(normals, rng);
-  const out = [], add = (c, g) => { for (const x of out) if (Math.hypot(c.cx - x.cx, c.cy - x.cy) < g) return false; out.push({ ...c }); return true; };
-  if (heroes.length) add(heroes[0], 72);
-  for (let q = 0; q < 4 && out.length < target; q++) {
-    const m = normals.find((s) => ((s.cx >= 296 ? 1 : 0) + (s.cy >= 292 ? 2 : 0)) === q && !out.some((c) => c.id === s.id));
-    if (m) add(m, 72);
-  }
-  for (const c of [...heroes.slice(1), ...normals]) { if (out.length >= target) break; if (!out.some((x) => x.id === c.id)) add(c, 68); }
-  for (const c of scene.slips) { if (out.length >= target) break; if (!out.some((x) => x.id === c.id)) out.push({ ...c }); }
+export function synthesizeDirectorsCutSet(base, idx) {
+  const g=['golden','dusk','nocturne','dusk','golden','nocturne','dusk','golden','nocturne','dusk','golden','nocturne'][idx%12],lb={golden:'Golden Hour',dusk:'Dusk Cut',nocturne:'Nocturne'}[g];
+  return{...base,id:`${base.id}-${g}`,reel:4+Math.floor(idx/3),name:`${base.name} · ${lb}`,subtitle:`Director's Cut (${lb}) · Take C splice armed`,seed:base.seed+500,timeLimit:Math.max(54,base.timeLimit-6),defaultCount:Math.min(base.slips.length-1,base.defaultCount+2),grade:g,coverPinned:undefined,slips:base.slips.map((s)=>({...s,id:`${s.id}-dc`})),tensionPinned:base.tensionPinned?.map((id)=>`${id}-dc`)};
+}
+
+export function dealContinuitySlips(scene, count, seed, pinnedIds = null) {
+  if(pinnedIds?.length){const m=new Map(scene.slips.map((s)=>[s.id,{...s}]));return pinnedIds.map((id)=>m.get(id)).filter(Boolean);}
+  const target=Math.min(count||scene.defaultCount,scene.slips.length),rng=mulberry32(hash32(seed,`deal:${scene.id}`)),heroes=scene.slips.filter((s)=>s.hero),normals=scene.slips.filter((s)=>!s.hero);
+  shuf(heroes,rng);shuf(normals,rng);
+  const out=[],add=(c,g)=>{for(const x of out)if(Math.hypot(c.cx-x.cx,c.cy-x.cy)<g)return false;out.push({...c});return true;};
+  if(heroes.length)add(heroes[0],72);
+  for(let q=0;q<4&&out.length<target;q++){const m=normals.find((s)=>((s.cx>=296?1:0)+(s.cy>=292?2:0))===q&&!out.some((c)=>c.id===s.id));if(m)add(m,72);}
+  for(const c of[...heroes.slice(1),...normals]){if(out.length>=target)break;if(!out.some((x)=>x.id===c.id))add(c,68);}
+  for(const c of scene.slips){if(out.length>=target)break;if(!out.some((x)=>x.id===c.id))out.push({...c});}
   return out;
 }
 
@@ -32,9 +34,7 @@ const CAT={p:'pattern',i:'inscription',s:'structural',o:'orientation',m:'materia
 const N=(id,type,props)=>({id,type,props});
 const S=(id,nodeId,cx,cy,radius,tier,c,label,detail,patch,hero=false)=>({id,nodeId,cx,cy,radius,tier,category:CAT[c]||c,label,detail,patch,hero});
 const mk=(id,reel,name,subtitle,seed,timeLimit,defaultCount,nodes,slips,ex={})=>({id,reel,name,subtitle,seed,timeLimit,defaultCount,nodes,slips,...ex});
-function shuffleSlips(a, rng) {
-  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
-}
+const shuf=(a,rng)=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]];}};
 const R='#D14F38',W='#FAF1DE',T='#2B7E94',G='#E8B43C',E='#2B715E',B='#2B6278',K='#C95A3D';
 
 const sky=(h,sunX,sunY,o={})=>N('sky','sky',{h,sunX,sunY,sunR:20,...o});
@@ -66,7 +66,7 @@ function setRivieraBistro() {
     wtr('sea',336,218,256,170,{color:'#247E9A',ripples:28,sunGlintX:484,quay:true}),
     sail('boat-far',516,244,.72,R,T,{dir:-1,pennant:G}),sail('boat-near',432,294,1.05,'#2B5B78',R,{pennant:G}),
     N('boat-refl','reflection',{x:432,y:304,w:46,h:32,color:R,alpha:.48,shape:'sail',dir:1}),
-    gnd('terrace',378,'#E2C9A0','cobble',{castPoly:[[0,378],[362,378],[286,448],[0,448]],sunPool:[270,484,168],pergolaShade:true}),
+    gnd('terrace',378,'#D8BC92','cobble',{castPoly:[[0,378],[366,378],[266,464],[0,464]],sunPool:[270,484,168],pergolaShade:true}),
     N('quay-rail','railing',{x:358,y:354,w:234,h:26}),N('bike','bicycle',{x:454,y:368}),
     fac('bistro-wall',0,122,362,264,'#F4E4C4',{dadoColor:'#CBB48E',dadoH:52,quoins:true,poster:[122,314]}),
     rf('bistro-roof',-4,82,372,46,{color:K,slope:14,chimney:true,chimneyX:.18,smoke:true}),
@@ -409,5 +409,5 @@ function setBathysphereDeck() {
     S('rope-b-miss','rope-b',468,482,20,2,'s','Hawser Coil','coil missing',{hidden:true}),
     S('sail-b-dir','sail-b',486,230,22,3,'o','Horizon Sloop','sailing right',{dir:1,stripe:T}),
     S('gull-b1-miss','gull-b1',204,98,18,3,'f','Sea Gull','missing in sky',{hidden:true}),
-  ],{finalePinned:['bathy-ports','sign-b-txt','helmet-2-miss','chalk-b-txt','bunting-b-cnt','lifering-b-col','door-b-num','table-b-moka','rope-b-miss','bathy-refl-hero','flag-b-dir','sail-b-dir']});
+  ]);
 }
